@@ -31,7 +31,7 @@ sudo apt install -y \
 source /opt/ros/lyrical/setup.bash
 mkdir -p ~/multi_omni_ws/src
 cd ~/multi_omni_ws/src
-git clone https://github.com/<YOUR_GITHUB_USER>/multi_omni_robot_sim.git
+git clone https://github.com/xing7913/multi_omni_robot_sim.git
 cd ~/multi_omni_ws
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install
