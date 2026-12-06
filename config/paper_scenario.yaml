@@ -1,0 +1,43 @@
+# Source scenario from the paper's 12-agent simulation section.
+# Coordinates and velocities are kept in the paper's numerical units.
+# If a physical scale is introduced later, scale p, v, u, D_s and d_bar consistently.
+agent_count: 12
+collision_distance: 12.0
+measurement_disturbance_bound: 0.05
+agents:
+  agent_01:
+    position: [13.397459622, 50.000000000]
+    velocity: [0.000000000, 0.000000000]
+  agent_02:
+    position: [0.000000000, 0.000000000]
+    velocity: [5.000000000, 0.000000000]
+  agent_03:
+    position: [13.397459622, -50.000000000]
+    velocity: [0.000000000, 0.000000000]
+  agent_04:
+    position: [50.000000000, -86.602540378]
+    velocity: [5.000000000, 5.000000000]
+  agent_05:
+    position: [100.000000000, -100.000000000]
+    velocity: [0.000000000, 0.000000000]
+  agent_06:
+    position: [150.000000000, -86.602540378]
+    velocity: [0.000000000, 0.000000000]
+  agent_07:
+    position: [186.602540378, -50.000000000]
+    velocity: [0.000000000, 0.000000000]
+  agent_08:
+    position: [200.000000000, 0.000000000]
+    velocity: [0.000000000, 0.000000000]
+  agent_09:
+    position: [186.602540378, 50.000000000]
+    velocity: [0.000000000, 0.000000000]
+  agent_10:
+    position: [150.000000000, 86.602540378]
+    velocity: [-2.000000000, -2.000000000]
+  agent_11:
+    position: [100.000000000, 100.000000000]
+    velocity: [0.000000000, 0.000000000]
+  agent_12:
+    position: [50.000000000, 86.602540378]
+    velocity: [0.000000000, 0.000000000]

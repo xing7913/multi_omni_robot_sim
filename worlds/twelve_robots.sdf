@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <world name="default">
+    <physics name="default_physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <light name="sun" type="directional">
+      <pose>100 0 180 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>400 400</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>400 400</size></plane></geometry>
+          <material><ambient>0.72 0.72 0.74 1</ambient><diffuse>0.72 0.72 0.74 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Paper's regular dodecagon: center (100, 0), circumradius 100. -->
+    <include>
+      <uri>model://omni_robot</uri>
+      <name>agent_01</name>
+      <pose>13.397459622 50.000000000 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://omni_robot</uri>
+      <name>agent_02</name>
+      <pose>0.000000000 0.000000000 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://omni_robot</uri>
+      <name>agent_03</name>
+      <pose>13.397459622 -50.000000000 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://omni_robot</uri>
+      <name>agent_04</name>
+      <pose>50.000000000 -86.602540378 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://omni_robot</uri>
+      <name>agent_05</name>
+      <pose>100.000000000 -100.000000000 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://omni_robot</uri>
+      <name>agent_06</name>
+      <pose>150.000000000 -86.602540378 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://omni_robot</uri>
+      <name>agent_07</name>
+      <pose>186.602540378 -50.000000000 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://omni_robot</uri>
+      <name>agent_08</name>
+      <pose>200.000000000 0.000000000 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://omni_robot</uri>
+      <name>agent_09</name>
+      <pose>186.602540378 50.000000000 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://omni_robot</uri>
+      <name>agent_10</name>
+      <pose>150.000000000 86.602540378 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://omni_robot</uri>
+      <name>agent_11</name>
+      <pose>100.000000000 100.000000000 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://omni_robot</uri>
+      <name>agent_12</name>
+      <pose>50.000000000 86.602540378 0 0 0 0</pose>
+    </include>
+  </world>
+</sdf>
