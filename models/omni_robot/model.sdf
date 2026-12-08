@@ -44,6 +44,7 @@
         <material><ambient>0.95 0.35 0.05 1</ambient><diffuse>0.95 0.35 0.05 1</diffuse></material>
       </visual>
     </link>
+    <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl"/>
     <plugin filename="gz-sim-odometry-publisher-system"
             name="gz::sim::systems::OdometryPublisher">
       <odom_frame>world</odom_frame>

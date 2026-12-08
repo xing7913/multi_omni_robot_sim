@@ -1,0 +1,5 @@
+quick_demo:
+  ros__parameters:
+    agent_count: 12
+    safety_distance: 12.0
+    max_speed: 5.0

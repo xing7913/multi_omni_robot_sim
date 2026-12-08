@@ -53,4 +53,11 @@ def generate_launch_description():
         output="screen",
     )
 
-    return LaunchDescription([rviz_arg, world_arg, set_model_path, gazebo, bridge, rviz])
+    demo_arg = DeclareLaunchArgument("quick_demo", default_value="false")
+    controller = Node(
+        package="multi_omni_sim", executable="quick_demo.py", name="quick_demo",
+        parameters=[PathJoinSubstitution([package_share, "config", "quick_demo.yaml"]),
+                    {"use_sim_time": True}],
+        condition=IfCondition(LaunchConfiguration("quick_demo")), output="screen",
+    )
+    return LaunchDescription([demo_arg, controller, rviz_arg, world_arg, set_model_path, gazebo, bridge, rviz])

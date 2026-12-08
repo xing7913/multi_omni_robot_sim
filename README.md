@@ -38,6 +38,31 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 
+## Quick-demo baseline (opt in)
+
+After switching to `feature/quick-demo-12` and building as above:
+
+```bash
+ros2 launch multi_omni_sim multi_robot.launch.py quick_demo:=true rviz:=false
+# In a second sourced terminal
+ros2 topic echo /agent_12/cmd_vel --once
+```
+
+The 12 robots aim for their antipodal starting positions around (100, 0).
+At 20 Hz one centralized node reads all ground-truth odometry, sums neighbor
+repulsion and sideways passing corrections, and caps each planar speed at
+5 units/s. Closing speed extends the interaction range. The configured
+12-unit center distance is a design target with no formal safety guarantee.
+Missing or stale odometry commands a fleet stop. Gazebo VelocityControl
+accepts body-frame Twist commands via the bridge. Stop the launch with Ctrl+C.
+
+This first-order, obstacle-free heuristic assumes accurate world-frame poses
+and immediate velocity tracking. It can stall in other layouts. The pure
+policy in `scripts/avoidance.py` is replaceable. Reproducing the paper also
+requires local observations, distributed estimation and an acceleration plant.
+Run `python3 test/test_demo.py` from the repository for the idealized crossing
+check, or `colcon test --packages-select multi_omni_sim` in the workspace.
+
 ## Launch
 
 ```bash
