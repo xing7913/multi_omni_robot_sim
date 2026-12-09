@@ -1,5 +1,5 @@
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, SetEnvironmentVariable, SetLaunchConfiguration, OpaqueFunction
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, SetEnvironmentVariable, OpaqueFunction
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import EnvironmentVariable, LaunchConfiguration, PathJoinSubstitution
@@ -28,6 +28,7 @@ def generate_launch_description():
         value=[model_path, ":", EnvironmentVariable("GZ_SIM_RESOURCE_PATH", default_value="")],
     )
 
+    headless_arg = DeclareLaunchArgument("headless", default_value="false", choices=["true", "false"])
     gui_arg = DeclareLaunchArgument("gui", default_value="true", choices=["true", "false"])
     software_arg = DeclareLaunchArgument("software_rendering", default_value="false", choices=["true", "false"])
     engine_arg = DeclareLaunchArgument("render_engine", default_value="ogre2", choices=["ogre", "ogre2"])
@@ -37,7 +38,8 @@ def generate_launch_description():
         if LaunchConfiguration("software_rendering").perform(context) == "true":
             actions += [SetEnvironmentVariable("LIBGL_ALWAYS_SOFTWARE", "1"),
                         SetEnvironmentVariable("QT_QPA_PLATFORM", "xcb")]
-        if LaunchConfiguration("gui").perform(context) == "false":
+        if (LaunchConfiguration("headless").perform(context) == "true" or
+                LaunchConfiguration("gui").perform(context) == "false"):
             args += "-s "
         else:
             args += "--render-engine " + LaunchConfiguration("render_engine").perform(context) + " "
@@ -76,5 +78,5 @@ def generate_launch_description():
                     {"use_sim_time": True}],
         condition=IfCondition(LaunchConfiguration("quick_demo")), output="screen",
     )
-    return LaunchDescription([demo_arg, rviz_arg, world_arg, gui_arg, software_arg, engine_arg,
+    return LaunchDescription([demo_arg, rviz_arg, world_arg, headless_arg, gui_arg, software_arg, engine_arg,
                               set_model_path, gazebo, bridge, controller, rviz])
