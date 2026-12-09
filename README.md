@@ -63,6 +63,30 @@ requires local observations, distributed estimation and an acceleration plant.
 Run `python3 test/test_demo.py` from the repository for the idealized crossing
 check, or `colcon test --packages-select multi_omni_sim` in the workspace.
 
+## VMware / black-screen troubleshooting
+
+First stop any previous launch with Ctrl+C. Try the software-rendered Ogre 1
+GUI (slower than hardware rendering):
+
+```bash
+ros2 launch multi_omni_sim multi_robot.launch.py quick_demo:=true rviz:=false software_rendering:=true render_engine:=ogre
+```
+
+If the GUI remains black, separate the physics server from rendering:
+
+```bash
+ros2 launch multi_omni_sim multi_robot.launch.py quick_demo:=true gui:=false rviz:=false
+# Second terminal, with ROS environment sourced:
+ros2 topic echo /agent_01/odom --once
+ros2 topic echo /agent_01/cmd_vel --once
+```
+
+If odometry and commands are flowing, the physics/controller can be investigated
+separately from the GUI. To visualize TF with RViz instead, use `gui:=false
+rviz:=true software_rendering:=true`. This is a fallback, not a guarantee of
+VM graphics compatibility. Check the launch log and ~/.gz/rendering/ogre2.log
+if rendering still fails. GUI runtime testing on VMware is pending.
+
 ## Launch
 
 ```bash

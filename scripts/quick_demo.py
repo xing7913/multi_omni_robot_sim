@@ -27,6 +27,8 @@ class Demo(Node):
             self.outputs.append(self.create_publisher(Twist, prefix + "/cmd_vel", 1))
             self.create_subscription(Odometry, prefix + "/odom", partial(self.observe, i),
                                      qos_profile_sensor_data)
+        self.was_ready = False
+        self.get_logger().info("Waiting for fresh odometry from all agents")
         self.create_timer(0.05, self.step)
 
     def observe(self, i, msg):
@@ -44,6 +46,12 @@ class Demo(Node):
     def step(self):
         now = self.get_clock().now().nanoseconds * 1e-9
         ready = all(v and 0 <= now - v[3] <= 0.5 for v in self.samples)
+        if ready != self.was_ready:
+            if ready:
+                self.get_logger().info("All agents ready; starting avoidance demo")
+            else:
+                self.get_logger().warning("Odometry stale; commanding fleet stop")
+            self.was_ready = ready
         states = [v[0] for v in self.samples] if ready else []
         for i, output in enumerate(self.outputs):
             cmd = Twist()

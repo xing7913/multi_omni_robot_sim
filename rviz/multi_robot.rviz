@@ -30,7 +30,7 @@ Visualization Manager:
       Show Arrows: true
       Show Axes: true
       Show Names: true
-      Marker Scale: 0.35
+      Marker Scale: 4.0
       Update Interval: 0
   Enabled: true
   Global Options:
