@@ -16,7 +16,7 @@ def generate_launch_description():
     rviz_config = PathJoinSubstitution([package_share, "rviz", "multi_robot.rviz"])
 
     rviz_arg = DeclareLaunchArgument(
-        "rviz", default_value="true", description="Launch RViz2 alongside Gazebo"
+        "rviz", default_value="false", description="Launch RViz2 alongside Gazebo"
     )
     world_arg = DeclareLaunchArgument(
         "world", default_value=world_file, description="SDF world file"
@@ -53,4 +53,14 @@ def generate_launch_description():
         output="screen",
     )
 
-    return LaunchDescription([rviz_arg, world_arg, set_model_path, gazebo, bridge, rviz])
+    # ROS launch starts Gazebo independently of interactive Bash functions.
+    return LaunchDescription([
+        rviz_arg,
+        world_arg,
+        set_model_path,
+        SetEnvironmentVariable(name="QT_QPA_PLATFORM", value="xcb"),
+        SetEnvironmentVariable(name="LIBGL_ALWAYS_SOFTWARE", value="1"),
+        gazebo,
+        bridge,
+        rviz,
+    ])

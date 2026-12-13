@@ -44,10 +44,12 @@ source install/setup.bash
 ros2 launch multi_omni_sim multi_robot.launch.py
 ```
 
-Disable RViz if needed:
+The default launch uses Qt's `xcb` backend and Mesa software rendering to
+reduce flicker in VMware. Software rendering increases CPU usage. RViz is
+off by default. To start it alongside Gazebo:
 
 ```bash
-ros2 launch multi_omni_sim multi_robot.launch.py rviz:=false
+ros2 launch multi_omni_sim multi_robot.launch.py rviz:=true
 ```
 
 The launch file sets `GZ_SIM_RESOURCE_PATH` so Gazebo can resolve `model://omni_robot` from the installed package share directory.
