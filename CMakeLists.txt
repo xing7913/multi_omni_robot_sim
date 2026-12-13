@@ -8,7 +8,7 @@ install(
   DESTINATION share/${PROJECT_NAME}
 )
 
-install(PROGRAMS scripts/quick_demo.py DESTINATION lib/${PROJECT_NAME})
+install(PROGRAMS scripts/quick_demo.py scripts/fleet_display.py DESTINATION lib/${PROJECT_NAME})
 install(FILES scripts/avoidance.py DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)

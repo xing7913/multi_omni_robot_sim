@@ -18,30 +18,220 @@
         <geometry><cylinder><radius>0.80</radius><length>0.35</length></cylinder></geometry>
         <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
       </collision>
-      <visual name="chassis_visual">
-        <geometry><cylinder><radius>0.80</radius><length>0.35</length></cylinder></geometry>
-        <material><ambient>0.10 0.34 0.78 1</ambient><diffuse>0.10 0.34 0.78 1</diffuse></material>
+      <visual name="bumper">
+        <pose>0 0 -0.025 0 0 0</pose>
+        <geometry><cylinder><radius>0.8</radius><length>0.21</length></cylinder></geometry>
+        <material><ambient>0.035 0.055 0.09 1</ambient><diffuse>0.035 0.055 0.09 1</diffuse></material>
       </visual>
-      <!-- Three omni-wheel visuals. They are not actuated in this scene milestone. -->
-      <visual name="omni_wheel_1">
-        <pose>0.95 0 0 0 1.5707963 1.5707963</pose>
-        <geometry><cylinder><radius>0.175</radius><length>0.12</length></cylinder></geometry>
-        <material><ambient>0.06 0.06 0.07 1</ambient><diffuse>0.06 0.06 0.07 1</diffuse></material>
+      <visual name="shell">
+        <pose>0 0 0.107 0 0 0</pose>
+        <geometry><cylinder><radius>0.775</radius><length>0.13</length></cylinder></geometry>
+        <material><ambient>0.025 0.38 0.83 1</ambient><diffuse>0.025 0.38 0.83 1</diffuse></material>
       </visual>
-      <visual name="omni_wheel_2">
-        <pose>-0.475 0.822724 0 0 1.5707963 3.6651914</pose>
-        <geometry><cylinder><radius>0.175</radius><length>0.12</length></cylinder></geometry>
-        <material><ambient>0.06 0.06 0.07 1</ambient><diffuse>0.06 0.06 0.07 1</diffuse></material>
+      <visual name="deck">
+        <pose>0 0 0.19 0 0 0</pose>
+        <geometry><cylinder><radius>0.705</radius><length>0.04</length></cylinder></geometry>
+        <material><ambient>0.86 0.91 0.97 1</ambient><diffuse>0.86 0.91 0.97 1</diffuse></material>
       </visual>
-      <visual name="omni_wheel_3">
-        <pose>-0.475 -0.822724 0 0 1.5707963 5.7595865</pose>
-        <geometry><cylinder><radius>0.175</radius><length>0.12</length></cylinder></geometry>
-        <material><ambient>0.06 0.06 0.07 1</ambient><diffuse>0.06 0.06 0.07 1</diffuse></material>
+      <visual name="scanner_base">
+        <pose>0 0 0.245 0 0 0</pose>
+        <geometry><cylinder><radius>0.225</radius><length>0.07</length></cylinder></geometry>
+        <material><ambient>0.035 0.055 0.09 1</ambient><diffuse>0.035 0.055 0.09 1</diffuse></material>
       </visual>
-      <visual name="front_marker">
-        <pose>0.48 0 0.20 0 0 0</pose>
-        <geometry><box><size>0.24 0.18 0.08</size></box></geometry>
-        <material><ambient>0.95 0.35 0.05 1</ambient><diffuse>0.95 0.35 0.05 1</diffuse></material>
+      <visual name="scanner_band">
+        <pose>0 0 0.3 0 0 0</pose>
+        <geometry><cylinder><radius>0.196</radius><length>0.04</length></cylinder></geometry>
+        <material><ambient>0.02 0.9 0.78 1</ambient><diffuse>0.02 0.9 0.78 1</diffuse></material>
+      </visual>
+      <visual name="scanner_cap">
+        <pose>0 0 0.34 0 0 0</pose>
+        <geometry><cylinder><radius>0.208</radius><length>0.04</length></cylinder></geometry>
+        <material><ambient>0.035 0.055 0.09 1</ambient><diffuse>0.035 0.055 0.09 1</diffuse></material>
+      </visual>
+      <visual name="wheel_1">
+        <pose>0.87 0 0 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.175</radius><length>0.16</length></cylinder></geometry>
+        <material><ambient>0.035 0.055 0.09 1</ambient><diffuse>0.035 0.055 0.09 1</diffuse></material>
+      </visual>
+      <visual name="rim_1">
+        <pose>0.955 0 0 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.116</radius><length>0.025</length></cylinder></geometry>
+        <material><ambient>0.86 0.91 0.97 1</ambient><diffuse>0.86 0.91 0.97 1</diffuse></material>
+      </visual>
+      <visual name="hub_1">
+        <pose>0.975 0 0 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.057</radius><length>0.02</length></cylinder></geometry>
+        <material><ambient>0.025 0.38 0.83 1</ambient><diffuse>0.025 0.38 0.83 1</diffuse></material>
+      </visual>
+      <visual name="roller_0_0">
+        <pose>0.87 0 0.15 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_0_1">
+        <pose>0.87 0.106066 0.106066 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_0_2">
+        <pose>0.87 0.15 9.18485e-18 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_0_3">
+        <pose>0.87 0.106066 -0.106066 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_0_4">
+        <pose>0.87 1.83697e-17 -0.15 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_0_5">
+        <pose>0.87 -0.106066 -0.106066 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_0_6">
+        <pose>0.87 -0.15 -2.75546e-17 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_0_7">
+        <pose>0.87 -0.106066 0.106066 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="wheel_2">
+        <pose>-0.435 0.753442 0 0 1.5708 2.0944</pose>
+        <geometry><cylinder><radius>0.175</radius><length>0.16</length></cylinder></geometry>
+        <material><ambient>0.035 0.055 0.09 1</ambient><diffuse>0.035 0.055 0.09 1</diffuse></material>
+      </visual>
+      <visual name="rim_2">
+        <pose>-0.4775 0.827054 0 0 1.5708 2.0944</pose>
+        <geometry><cylinder><radius>0.116</radius><length>0.025</length></cylinder></geometry>
+        <material><ambient>0.86 0.91 0.97 1</ambient><diffuse>0.86 0.91 0.97 1</diffuse></material>
+      </visual>
+      <visual name="hub_2">
+        <pose>-0.4875 0.844375 0 0 1.5708 2.0944</pose>
+        <geometry><cylinder><radius>0.057</radius><length>0.02</length></cylinder></geometry>
+        <material><ambient>0.025 0.38 0.83 1</ambient><diffuse>0.025 0.38 0.83 1</diffuse></material>
+      </visual>
+      <visual name="roller_1_0">
+        <pose>-0.435 0.753442 0.15 0 1.5708 2.0944</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_1_1">
+        <pose>-0.526856 0.700409 0.106066 0 1.5708 2.0944</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_1_2">
+        <pose>-0.564904 0.678442 9.18485e-18 0 1.5708 2.0944</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_1_3">
+        <pose>-0.526856 0.700409 -0.106066 0 1.5708 2.0944</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_1_4">
+        <pose>-0.435 0.753442 -0.15 0 1.5708 2.0944</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_1_5">
+        <pose>-0.343144 0.806475 -0.106066 0 1.5708 2.0944</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_1_6">
+        <pose>-0.305096 0.828442 -2.75546e-17 0 1.5708 2.0944</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_1_7">
+        <pose>-0.343144 0.806475 0.106066 0 1.5708 2.0944</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="wheel_3">
+        <pose>-0.435 -0.753442 0 0 1.5708 4.18879</pose>
+        <geometry><cylinder><radius>0.175</radius><length>0.16</length></cylinder></geometry>
+        <material><ambient>0.035 0.055 0.09 1</ambient><diffuse>0.035 0.055 0.09 1</diffuse></material>
+      </visual>
+      <visual name="rim_3">
+        <pose>-0.4775 -0.827054 0 0 1.5708 4.18879</pose>
+        <geometry><cylinder><radius>0.116</radius><length>0.025</length></cylinder></geometry>
+        <material><ambient>0.86 0.91 0.97 1</ambient><diffuse>0.86 0.91 0.97 1</diffuse></material>
+      </visual>
+      <visual name="hub_3">
+        <pose>-0.4875 -0.844375 0 0 1.5708 4.18879</pose>
+        <geometry><cylinder><radius>0.057</radius><length>0.02</length></cylinder></geometry>
+        <material><ambient>0.025 0.38 0.83 1</ambient><diffuse>0.025 0.38 0.83 1</diffuse></material>
+      </visual>
+      <visual name="roller_2_0">
+        <pose>-0.435 -0.753442 0.15 0 1.5708 4.18879</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_2_1">
+        <pose>-0.343144 -0.806475 0.106066 0 1.5708 4.18879</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_2_2">
+        <pose>-0.305096 -0.828442 9.18485e-18 0 1.5708 4.18879</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_2_3">
+        <pose>-0.343144 -0.806475 -0.106066 0 1.5708 4.18879</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_2_4">
+        <pose>-0.435 -0.753442 -0.15 0 1.5708 4.18879</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_2_5">
+        <pose>-0.526856 -0.700409 -0.106066 0 1.5708 4.18879</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_2_6">
+        <pose>-0.564904 -0.678442 -2.75546e-17 0 1.5708 4.18879</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="roller_2_7">
+        <pose>-0.526856 -0.700409 0.106066 0 1.5708 4.18879</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.19</length></cylinder></geometry>
+        <material><ambient>0.18 0.21 0.26 1</ambient><diffuse>0.18 0.21 0.26 1</diffuse></material>
+      </visual>
+      <visual name="chevron_-1">
+        <pose>0.464 -0.111 0.23 0 0 0.785398</pose>
+        <geometry><box><size>0.345 0.09 0.04</size></box></geometry>
+        <material><ambient>1 0.46 0.04 1</ambient><diffuse>1 0.46 0.04 1</diffuse></material>
+      </visual>
+      <visual name="lamp_-1">
+        <pose>0.63 -0.403 0.111 0 0 -0.57</pose>
+        <geometry><box><size>0.09 0.142 0.065</size></box></geometry>
+        <material><ambient>0.86 0.91 0.97 1</ambient><diffuse>0.86 0.91 0.97 1</diffuse></material>
+      </visual>
+      <visual name="chevron_1">
+        <pose>0.464 0.111 0.23 0 0 -0.785398</pose>
+        <geometry><box><size>0.345 0.09 0.04</size></box></geometry>
+        <material><ambient>1 0.46 0.04 1</ambient><diffuse>1 0.46 0.04 1</diffuse></material>
+      </visual>
+      <visual name="lamp_1">
+        <pose>0.63 0.403 0.111 0 0 0.57</pose>
+        <geometry><box><size>0.09 0.142 0.065</size></box></geometry>
+        <material><ambient>0.86 0.91 0.97 1</ambient><diffuse>0.86 0.91 0.97 1</diffuse></material>
       </visual>
     </link>
     <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl"/>

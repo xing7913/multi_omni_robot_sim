@@ -1,3 +1,13 @@
+## Fleet overview
+
+Gazebo uses a layered chassis, three fixed wheel assemblies, front chevron and decorative scanner. Collision and motion are unchanged. In RViz, Fleet displays enlarged symbols (5 world units wide) with individual colors, numbers and body +X arrows from world odometry. Arrows show heading, not velocity.
+
+After rebuilding and sourcing the workspace, run:
+
+```bash
+FASTDDS_BUILTIN_TRANSPORTS=UDPv4 ros2 launch multi_omni_sim multi_robot.launch.py quick_demo:=true rviz:=true software_rendering:=true render_engine:=ogre
+```
+
 # multi_omni_robot_sim
 
 ROS 2 + Gazebo Sim starter project for a 12-agent omnidirectional-robot simulation.

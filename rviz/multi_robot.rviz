@@ -23,8 +23,16 @@ Visualization Manager:
       Plane Cell Count: 240
       Reference Frame: world
       Cell Size: 1.0
-    - Class: rviz_default_plugins/TF
+    - Class: rviz_default_plugins/MarkerArray
       Enabled: true
+      Name: Fleet
+      Topic:
+        Value: /fleet/markers
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        Depth: 5
+    - Class: rviz_default_plugins/TF
+      Enabled: false
       Name: TF
       Frame Timeout: 15
       Show Arrows: true

@@ -71,6 +71,12 @@ def generate_launch_description():
         output="screen",
     )
 
+    display = Node(
+        package="multi_omni_sim", executable="fleet_display.py",
+        parameters=[{"use_sim_time": True}],
+        condition=IfCondition(LaunchConfiguration("rviz")), output="screen",
+    )
+
     demo_arg = DeclareLaunchArgument("quick_demo", default_value="false")
     controller = Node(
         package="multi_omni_sim", executable="quick_demo.py", name="quick_demo",
@@ -79,4 +85,4 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration("quick_demo")), output="screen",
     )
     return LaunchDescription([demo_arg, rviz_arg, world_arg, headless_arg, gui_arg, software_arg, engine_arg,
-                              set_model_path, gazebo, bridge, controller, rviz])
+                              set_model_path, gazebo, bridge, controller, display, rviz])
